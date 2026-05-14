@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: ISC
 
 obj-m += mt7921-common.o
-obj-$(CONFIG_MT7921E) += mt7921e.o
+obj-m += mt7921e.o
 obj-$(CONFIG_MT7921S) += mt7921s.o
 obj-m += mt7921u.o
 
