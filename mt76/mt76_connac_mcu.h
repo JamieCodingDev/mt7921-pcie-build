@@ -1607,6 +1607,7 @@ int mt76_connac_mcu_sched_scan_enable(struct mt76_phy *phy,
 				      bool enable);
 int mt76_connac_mcu_update_arp_filter(struct mt76_dev *dev,
 				      struct mt76_vif *vif,
+				      struct ieee80211_vif *mvif,
 				      struct ieee80211_bss_conf *info);
 int mt76_connac_mcu_update_gtk_rekey(struct ieee80211_hw *hw,
 				     struct ieee80211_vif *vif,

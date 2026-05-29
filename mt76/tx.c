@@ -56,6 +56,7 @@ mt76_tx_status_unlock(struct mt76_dev *dev, struct sk_buff_head *list)
 
 	rcu_read_lock();
 	while ((skb = __skb_dequeue(list)) != NULL) {
+		struct ieee80211_rate_status rate = {};
 		struct ieee80211_tx_status status = {
 			.skb = skb,
 			.info = IEEE80211_SKB_CB(skb),
@@ -67,8 +68,12 @@ mt76_tx_status_unlock(struct mt76_dev *dev, struct sk_buff_head *list)
 		if (wcid) {
 			status.sta = wcid_to_sta(wcid);
 
-			if (status.sta)
-				status.rate = &wcid->rate;
+			if (status.sta) {
+				rate.rate_idx = wcid->rate;
+				rate.try_count = 1;
+				status.rates = &rate;
+				status.n_rates = 1;
+			}
 		}
 
 		hw = mt76_tx_status_get_hw(dev, skb);
